@@ -16,17 +16,20 @@ repos:
         args: [--branch, main]
       - id: detect-private-key
 
-  # ── Secret scanning ───────────────────────────────────────────────────────
-  - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.1
+  # ── Secret scanning (uses system gitleaks binary) ────────────────────────
+  - repo: local
     hooks:
       - id: gitleaks
+        name: gitleaks
+        language: system
+        entry: gitleaks detect --source . --redact --no-git
+        pass_filenames: false
 
-  # ── Conventional Commits ──────────────────────────────────────────────────
-  - repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
-    rev: v9.22.0
+  # ── Conventional Commits (uses project-local node_modules) ───────────────
+  - repo: local
     hooks:
       - id: commitlint
+        name: commitlint
+        language: system
+        entry: node ./node_modules/.bin/commitlint --edit
         stages: [commit-msg]
-        additional_dependencies:
-          - "@commitlint/config-conventional"
