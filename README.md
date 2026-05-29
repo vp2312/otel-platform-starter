@@ -27,10 +27,34 @@ slos/                    → Sloth SLOs             →  PrometheusRules + burn-
 
 ---
 
+## Prerequisites
+
+Install the following CLIs before running `make setup`. All binaries should be on your `$PATH`.
+
+| Tool | Version used | Install |
+|------|-------------|---------|
+| Docker | 24+ | [docs.docker.com/engine/install](https://docs.docker.com/engine/install/) |
+| kubectl | 1.29+ | `curl -LO "https://dl.k8s.io/release/$(curl -sL https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" && chmod +x kubectl && mv kubectl ~/.local/bin/` |
+| kind | 0.23+ | `go install sigs.k8s.io/kind@latest` |
+| helm | 3.14+ | `curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 \| bash` |
+| Terraform | 1.8+ | [developer.hashicorp.com/terraform/install](https://developer.hashicorp.com/terraform/install) |
+| Go | 1.22+ | [go.dev/dl](https://go.dev/dl/) |
+| golangci-lint | 1.57+ | `curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh \| sh -s -- -b ~/.local/bin` |
+| gitleaks | 8.18+ | Download from [github.com/gitleaks/gitleaks/releases](https://github.com/gitleaks/gitleaks/releases) → `chmod +x && mv gitleaks ~/.local/bin/` |
+| gh (GitHub CLI) | 2.49+ | Download from [github.com/cli/cli/releases](https://github.com/cli/cli/releases) → `chmod +x && mv gh ~/.local/bin/` |
+| argocd CLI | 2.10+ | Download from [github.com/argoproj/argo-cd/releases](https://github.com/argoproj/argo-cd/releases) → `chmod +x && mv argocd ~/.local/bin/` |
+| kubebuilder | 3.14+ | Download from [github.com/kubernetes-sigs/kubebuilder/releases](https://github.com/kubernetes-sigs/kubebuilder/releases) → `chmod +x && mv kubebuilder ~/.local/bin/` |
+| pre-commit | 3.7+ | `pip install pre-commit` |
+| Node.js + npm | 20+ | [nodejs.org](https://nodejs.org/) — required for `commitlint` |
+
+> Tested on Rocky Linux 9 (WSL2). For macOS, prefer `brew install` equivalents.
+
+---
+
 ## Quick start
 
 ```bash
-# 1. Install hooks and verify CLIs
+# 1. Install project npm deps (commitlint) + git hooks, then verify all CLIs
 make setup
 
 # 2. Create local kind cluster + deploy platform
@@ -41,6 +65,7 @@ kubectl port-forward -n observability svc/grafana 3000:80
 ```
 
 > **Note:** `make up` requires Docker to be running. The full stack comes up in Phase 1.
+> `make setup` installs git hooks and **checks** for CLIs — it does not install them. See Prerequisites above.
 
 ---
 
