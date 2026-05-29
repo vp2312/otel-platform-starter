@@ -2,7 +2,7 @@
 
 > A self-service Kubernetes observability platform: deploy once, annotate your workload, and get metrics, traces, and logs wired automatically — with GitOps delivery, codified SLOs, and a custom Go operator.
 
-[![CI](https://github.com/vivepath/otel-platform-starter/actions/workflows/demo-service.yml/badge.svg)](https://github.com/vivepath/otel-platform-starter/actions)
+[![CI](https://github.com/vp2312/otel-platform-starter/actions/workflows/demo-service.yml/badge.svg)](https://github.com/vp2312/otel-platform-starter/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---

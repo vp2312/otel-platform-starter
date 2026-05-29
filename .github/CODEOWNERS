@@ -1,7 +1,7 @@
 # CODEOWNERS — all paths owned by the repository maintainer.
 # Update @vivepath with your actual GitHub username if different.
 
-*                            @vivepath
-/platform-charts/operator/  @vivepath
-/terraform/                  @vivepath
-/cluster-gitops/             @vivepath
+*                            @vp2312
+/platform-charts/operator/  @vp2312
+/terraform/                  @vp2312
+/cluster-gitops/             @vp2312
