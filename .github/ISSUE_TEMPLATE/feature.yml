@@ -1,0 +1,33 @@
+name: Feature / phase task
+description: New capability or phase deliverable
+labels: ["enhancement"]
+body:
+  - type: input
+    id: phase
+    attributes:
+      label: Phase
+      description: Which project phase does this belong to?
+      placeholder: "e.g. Phase 1 — Observability stack"
+    validations:
+      required: false
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true when this is done?
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Sub-tasks
+      placeholder: |
+        - [ ] Task 1
+        - [ ] Task 2
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / references
+      description: Links, rationale, alternatives considered.

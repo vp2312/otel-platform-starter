@@ -1,0 +1,46 @@
+version: 2
+updates:
+  # Go modules — demo service
+  - package-ecosystem: gomod
+    directory: /services/demo-service
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - go
+
+  # Go modules — operator
+  - package-ecosystem: gomod
+    directory: /platform-charts/operator
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - go
+
+  # Docker base images
+  - package-ecosystem: docker
+    directory: /services/demo-service
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - docker
+
+  # GitHub Actions
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - ci
+
+  # Terraform providers
+  - package-ecosystem: terraform
+    directory: /terraform
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - terraform

@@ -1,0 +1,22 @@
+# gitleaks configuration
+# Extends the default ruleset; add project-specific allowlists here.
+
+title = "otel-platform-starter gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Global allowlist"
+# Regex patterns that are safe to ignore across the repo
+regexes = [
+  # example placeholder values in documentation / tests
+  '''EXAMPLE_KEY''',
+  '''YOUR_.*_HERE''',
+  '''<.*>''',
+]
+# Specific paths to skip entirely
+paths = [
+  '''.gitleaks.toml''',
+  '''CHANGELOG.md''',
+]

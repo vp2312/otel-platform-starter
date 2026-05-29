@@ -1,0 +1,56 @@
+# ── Secrets / credentials ──────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+kubeconfig
+*.kubeconfig
+*kubeconfig*
+!kind.yaml
+
+# ── Terraform ──────────────────────────────────────────────────────────────────
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# ── Helm ───────────────────────────────────────────────────────────────────────
+charts/*.tgz
+**/charts/*.tgz
+
+# ── Go ─────────────────────────────────────────────────────────────────────────
+bin/
+dist/
+vendor/
+*.test
+coverage/
+*.out
+
+# ── Docker ─────────────────────────────────────────────────────────────────────
+.docker/
+
+# ── Editor / OS ────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Node (commitlint tooling) ──────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+
+# ── Build artefacts ────────────────────────────────────────────────────────────
+*.tar.gz
+*.zip
