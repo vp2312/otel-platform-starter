@@ -12,7 +12,7 @@ help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
 
-setup: ## Install pre-commit hooks and verify all CLIs
+setup: ## Install git hooks (pre-commit) and verify all CLIs are on PATH
 	@echo "→ Installing pre-commit hooks…"
 	pre-commit install
 	pre-commit install --hook-type commit-msg
